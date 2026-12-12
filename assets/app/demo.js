@@ -45,20 +45,29 @@
           state = createInitialState();
           clearDraft();
           saveState();
+          ui.auth = null;
+          ui.authNotice = "";
           closeModal();
-          showToast("Data demo dikembalikan ke kondisi awal.");
-          renderRoute();
+          showToast("Data demo dikembalikan ke kondisi awal (sesi direset).");
+          navigate("#beranda");
         });
         root.querySelector("#demo-role-form").addEventListener("submit", (e) => {
           e.preventDefault();
           const sel = root.querySelector('input[name="demoRole"]:checked');
           if (!sel) return;
-          state.currentRole = sel.value;
-          ui.akunTab = "default";
-          saveState();
+          const nextRole = sel.value;
           closeModal();
-          showToast(`Mode Demo aktif sebagai ${DATA.ROLES[state.currentRole].shortRole}.`);
-          renderRoute();
+          if (nextRole === "guest") {
+            logoutSession();
+            showToast("Sesi dikeluarkan. Akses kembali ke mode tamu publik.");
+            navigate("#masuk");
+            return;
+          }
+          const demoAcc = (DATA.DEMO_ACCOUNTS || []).find((acc) => acc.role === nextRole) || DATA.ROLES[nextRole];
+          completeLoginSession(demoAcc, "Simulasi Mode Demo");
+          showToast(`Mode Demo aktif sebagai ${getUser().name} (${getUser().shortRole}).`);
+          if (parseHash().name === "masuk") navigate("#dashboard");
+          else renderRoute();
         });
       }
     );

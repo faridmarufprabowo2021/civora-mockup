@@ -273,7 +273,7 @@
               <p>Masuk ke portal untuk memantau seluruh laporan wilayah, mengajukan layanan harian, atau mengelola preferensi privasi akun Anda.</p>
               <div class="sd-portal-actions">
                 <a href="#dashboard" class="btn btn-primary btn-block">Buka Portal CIVORA</a>
-                <a href="#masuk" class="btn btn-outline btn-block">Masuk / Verifikasi Akun OTP</a>
+                <a href="#masuk" class="btn btn-outline btn-block">${isAuthenticated() ? "Status Sesi & Ganti Akun" : "Masuk / Daftar Akun"}</a>
                 <button type="button" class="btn btn-ghost btn-block" id="btn-replay-intro">Putar Ulang Intro Tirai</button>
               </div>
             </div>

@@ -85,7 +85,7 @@
         const id = btn.getAttribute("data-join-com");
         const c = (state.communities || []).find((x) => x.id === id);
         if (!c) return;
-        requireLoginOrRun("bergabung ke komunitas", () => {
+        requireCapOrRun("bergabung ke komunitas", "joinVolunteer", () => {
           state.joinedCommunityIds = state.joinedCommunityIds || [];
           if (state.joinedCommunityIds.includes(id)) {
             state.joinedCommunityIds = state.joinedCommunityIds.filter((x) => x !== id);
@@ -107,7 +107,7 @@
         const id = btn.getAttribute("data-com-evt");
         const ev = (state.events || []).find((x) => x.id === id);
         if (!ev) return;
-        requireLoginOrRun("mendaftar kerja bakti", () => {
+        requireCapOrRun("mendaftar kerja bakti", "joinVolunteer", () => {
           state.joinedEventIds = state.joinedEventIds || [];
           if (state.joinedEventIds.includes(id)) {
             state.joinedEventIds = state.joinedEventIds.filter((x) => x !== id);
