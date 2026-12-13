@@ -3,7 +3,7 @@
     const filtered = getFilteredReports();
 
     const shortCatLabel = (catId) => {
-      const map = { jalan: "Jalan", drainase: "Drainase", pju: "PJU", lingkungan: "Lingkungan", fasum: "Fasum" };
+      const map = { jalan: "Jalan", drainase: "Drainase", lampu: "Lampu", pju: "Lampu", lingkungan: "Lingkungan", fasilitas: "Fasum", fasum: "Fasum" };
       return map[catId] || "Umum";
     };
 
@@ -36,7 +36,7 @@
         <div class="page-head">
           <div>
             <h1>Daftar Laporan Warga</h1>
-            <p>8 status penanganan terbuka Kota Semarang untuk pemantauan publik dan triage petugas.</p>
+            <p>Pantau seluruh status laporan warga Kota Semarang secara terbuka.</p>
           </div>
           <div class="chip-group" role="group" aria-label="Tampilan daftar">
             <button type="button" class="chip-btn ${ui.directoryMode === "table" ? "is-active" : ""}" data-dir-mode="table" aria-pressed="${ui.directoryMode === "table"}">Kartu Terstruktur</button>
@@ -168,7 +168,16 @@
         renderRoute();
       });
     });
-    document.getElementById("dir-search").addEventListener("input", (e) => { ui.mapFilters.q = e.target.value; renderRoute(); });
+    document.getElementById("dir-search").addEventListener("input", (e) => {
+      const pos = e.target.selectionStart || e.target.value.length;
+      ui.mapFilters.q = e.target.value;
+      renderRoute();
+      const next = document.getElementById("dir-search");
+      if (next) {
+        next.focus();
+        try { next.setSelectionRange(pos, pos); } catch (_) {}
+      }
+    });
     document.getElementById("dir-cat").addEventListener("change", (e) => { ui.mapFilters.category = e.target.value; renderRoute(); });
     document.getElementById("dir-status").addEventListener("change", (e) => { ui.mapFilters.status = e.target.value; renderRoute(); });
     document.getElementById("dir-urg").addEventListener("change", (e) => { ui.mapFilters.urgency = e.target.value; renderRoute(); });

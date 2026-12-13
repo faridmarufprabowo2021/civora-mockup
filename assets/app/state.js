@@ -47,7 +47,7 @@
       voteProposal: false,
       joinVolunteer: false,
       disputeOrAppeal: false,
-      verifyReport: false,
+      verifyReport: true,
       followUpReport: true,
       moderateDiscussion: false
     },
@@ -83,6 +83,8 @@
     serviceFilters: { q: "", type: "all" },
     discussionTab: "topik",
     discussionDistrict: "all",
+    communityDistrict: "all",
+    communityScope: "all",
     akunTab: "default",
     petugasSelectedId: null,
     returnHash: null,

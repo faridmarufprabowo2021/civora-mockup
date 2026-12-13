@@ -1,129 +1,87 @@
 "use strict";
   function renderDiscussionsView(main) {
-    const u = getUser();
-    const visible = state.discussions.filter((d) => {
-      if (d.hiddenByModerator) return false;
-      if (ui.discussionDistrict !== "all" && d.district !== ui.discussionDistrict) return false;
-      return true;
-    });
-    const visibleEvents = (state.events || []).filter(
-      (ev) => ui.discussionDistrict === "all" || ev.district === ui.discussionDistrict
-    );
-    const isStaffOnly = u.role === "petugas" || u.role === "admin";
+    const sortMode = ui.discussionSort || "terbaru";
+    const visible = state.discussions
+      .filter((d) => {
+        if (d.hiddenByModerator) return false;
+        if (ui.discussionDistrict !== "all" && d.district !== ui.discussionDistrict) return false;
+        return true;
+      })
+      .slice()
+      .sort((a, b) =>
+        sortMode === "populer"
+          ? (b.supportCount || 0) - (a.supportCount || 0)
+          : String(b.createdAt).localeCompare(String(a.createdAt))
+      );
 
     main.innerHTML = `
       <div class="container">
         <div class="page-head">
           <div>
-            <h1>Musyawarah Warga</h1>
-            <p>Pembahasan terbuka tingkat kecamatan dan tindak lanjut isu bersama. Topik warga langsung tayang dengan moderasi pasca-tayang.</p>
+            <h1>Forum Warga</h1>
+            <p>Diskusi singkat per kecamatan untuk menyepakati usulan warga bersama komunitas dan dinas.</p>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-new-topic">Buat Topik Musyawarah</button>
-        </div>
-
-        <div class="tabs-wrap">
-          <div class="tabs" role="tablist" aria-label="Kategori ruang musyawarah">
-            <button type="button" role="tab" class="tab-btn" aria-selected="${ui.discussionTab === "topik"}" data-mtab="topik">Topik (${visible.length})</button>
-            <button type="button" role="tab" class="tab-btn" aria-selected="${ui.discussionTab === "aksi"}" data-mtab="aksi">Kerja Bakti (${visibleEvents.length})</button>
+          <div style="display:flex; gap:var(--s-2); flex-wrap:wrap;">
+            <a href="#komunitas" class="btn btn-outline btn-sm">Jadwal Kerja Bakti</a>
+            <button type="button" class="btn btn-primary" id="btn-new-topic">+ Buat Topik</button>
           </div>
         </div>
 
-        <div class="chip-group" style="margin-bottom:18px;" role="group" aria-label="Filter kecamatan">
-          <button type="button" class="chip-btn ${ui.discussionDistrict === "all" ? "is-active" : ""}" data-dist="all" aria-pressed="${ui.discussionDistrict === "all"}">Semua Wilayah</button>
-          ${DATA.DISTRICTS.map(
-            (d) => `<button type="button" class="chip-btn ${ui.discussionDistrict === d ? "is-active" : ""}" data-dist="${esc(d)}" aria-pressed="${ui.discussionDistrict === d}">${esc(d)}</button>`
-          ).join("")}
+        <div class="panel panel-pad" style="padding:var(--s-3) var(--s-4); margin-bottom:var(--s-4); display:flex; flex-wrap:wrap; gap:var(--s-2); align-items:center;">
+          <select class="select" id="forum-dist-select" style="width:auto;" aria-label="Filter kecamatan">
+            <option value="all" ${ui.discussionDistrict === "all" ? "selected" : ""}>Semua Kecamatan</option>
+            ${DATA.DISTRICTS.map((d) => `<option value="${esc(d)}" ${ui.discussionDistrict === d ? "selected" : ""}>${esc(d)}</option>`).join("")}
+          </select>
+          <select class="select" id="forum-sort-select" style="width:auto;" aria-label="Urutkan topik">
+            <option value="terbaru" ${sortMode === "terbaru" ? "selected" : ""}>Terbaru</option>
+            <option value="populer" ${sortMode === "populer" ? "selected" : ""}>Paling Didukung</option>
+          </select>
+          <span class="tag-subtle tabular" style="margin-left:auto;">${visible.length} topik aktif</span>
         </div>
 
         ${
-          ui.discussionTab === "aksi"
-            ? (visibleEvents.length === 0
-                ? `<div class="empty-state"><h2>Belum ada jadwal kerja bakti di kecamatan ini</h2><p>Pilih wilayah lain atau buka halaman Komunitas untuk melihat agenda kota.</p></div>`
-                : `<div class="ledger">
-                    ${visibleEvents
-                      .map((ev) => {
-                        const joined = (state.joinedEventIds || []).includes(ev.id);
-                        return `
-                          <div class="ledger-row" style="align-items:center;">
-                            <div class="date-stamp">
-                              <span class="date-stamp-month">${esc(ev.month)}</span>
-                              <span class="date-stamp-day tabular">${esc(ev.day)}</span>
-                              <span class="date-stamp-time tabular">${esc(ev.time.replace(" WIB", ""))}</span>
-                            </div>
-                            <div class="ledger-main">
-                              <div class="ledger-top">
-                                <span class="badge badge-tuntas">${esc(ev.district)}</span>
-                                ${ev.linkedReportId ? `<a href="#laporan/${esc(ev.linkedReportId)}" class="dossier-code">Terkait ${esc(ev.linkedReportId)}</a>` : ""}
-                              </div>
-                              <h2 class="ledger-title">${esc(ev.title)}</h2>
-                              <div class="ledger-sub">${esc(ev.location)} &middot; Penyelenggara: ${esc(ev.organizer)} &middot; <strong class="tabular">${ev.participants}/${ev.quota}</strong> peserta</div>
-                            </div>
-                            ${
-                              isStaffOnly
-                                ? `<span class="tag-subtle">Khusus Warga</span>`
-                                : `<button type="button" class="btn ${joined ? "btn-teal" : "btn-outline"} btn-sm" data-join-evt="${esc(ev.id)}">${joined ? "Terdaftar" : "Daftar Ikut"}</button>`
-                            }
+          visible.length === 0
+            ? `<div class="empty-state"><h2>Belum ada topik di kecamatan ini</h2><p>Mulai pembahasan baru atau pilih "Semua Kecamatan".</p></div>`
+            : `<div class="ledger">
+                ${visible
+                  .map((d) => {
+                    const supported = (state.supportedDiscussionIds || []).includes(d.id);
+                    const hasOfficialReply = (d.comments || []).some((c) => c.roleBadge === "Tanggapan Resmi");
+                    return `
+                      <article class="ledger-row forum-compact-row">
+                        <div class="ledger-main">
+                          <div class="ledger-top">
+                            <span class="badge badge-diverifikasi">${esc(d.district)}</span>
+                            ${hasOfficialReply ? `<span class="badge badge-tuntas">Ditanggapi Dinas</span>` : ""}
+                            ${d.linkedReportId ? `<a href="#laporan/${esc(d.linkedReportId)}" class="dossier-code">${esc(d.linkedReportId)}</a>` : ""}
                           </div>
-                        `;
-                      })
-                      .join("")}
-                  </div>`)
-            : (visible.length === 0
-                ? `<div class="empty-state"><h2>Belum ada topik musyawarah</h2><p>Mulai pembahasan baru untuk menyampaikan usulan lingkungan di wilayah ini.</p></div>`
-                : `<div class="ledger">
-                    ${visible
-                      .map((d) => {
-                        const linked = d.linkedReportId ? findReport(d.linkedReportId) : null;
-                        const thumb = linked ? (linked.afterPhoto || linked.beforePhoto) : null;
-                        const supported = (state.supportedDiscussionIds || []).includes(d.id);
-                        return `
-                          <article class="ledger-row" style="flex-direction:column; gap:var(--s-3);">
-                            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:var(--s-4); width:100%;">
-                              <div class="ledger-main">
-                                <div class="ledger-top">
-                                  <span class="dossier-code">${esc(d.id)}</span>
-                                  <span class="badge badge-diverifikasi">${esc(d.district)}</span>
-                                  ${d.linkedReportId ? `<a href="#laporan/${esc(d.linkedReportId)}" class="prose-link" style="font-size:var(--text-xs);">Terkait ${esc(d.linkedReportId)}</a>` : ""}
-                                  <span class="tag-subtle tabular">&middot; ${esc(d.createdAt)}</span>
-                                </div>
-                                <h2 class="ledger-title" style="font-size:var(--text-md);">
-                                  <a href="#musyawarah/${esc(d.id)}">${esc(d.title)}</a>
-                                </h2>
-                                <p style="font-size:var(--text-sm);">${esc(d.body)}</p>
-                              </div>
-                              ${thumb ? `<div class="thumb-md" style="flex-shrink:0;"><img src="${esc(thumb)}" alt="" width="72" height="72" loading="lazy" /></div>` : ""}
+                          <h2 class="ledger-title" style="font-size:var(--text-md);">
+                            <a href="#musyawarah/${esc(d.id)}">${esc(d.title)}</a>
+                          </h2>
+                          <p class="forum-snippet">${esc(d.body)}</p>
+                          <div class="forum-compact-foot">
+                            <span class="tag-subtle tabular">${d.comments.length} tanggapan &middot; ${esc(d.createdAt.split(" ")[0])}</span>
+                            <div style="display:flex; align-items:center; gap:var(--s-2);">
+                              <button type="button" class="btn ${supported ? "btn-teal" : "btn-outline"} btn-sm" data-support-topic="${esc(d.id)}" aria-pressed="${supported}">
+                                <span class="tabular">${supported ? `&#10003; ${d.supportCount || 0}` : `Dukung (${d.supportCount || 0})`}</span>
+                              </button>
+                              <a href="#musyawarah/${esc(d.id)}" class="btn btn-primary btn-sm">Buka &rarr;</a>
                             </div>
-                            <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); flex-wrap:wrap; width:100%; padding-top:var(--s-3); border-top:1px solid var(--border-hairline);">
-                              <span class="tag-subtle">${esc(d.authorLabel)} &middot; <strong class="tabular">${d.comments.length}</strong> tanggapan</span>
-                              <div style="display:flex; align-items:center; gap:var(--s-2); flex-wrap:wrap;">
-                                <button type="button" class="btn ${supported ? "btn-teal" : "btn-outline"} btn-sm" data-support-topic="${esc(d.id)}" aria-pressed="${supported}">
-                                  <span class="tabular">${supported ? `Didukung (${d.supportCount || 0})` : `Dukung Usulan (${d.supportCount || 0})`}</span>
-                                </button>
-                                <button type="button" class="btn btn-outline btn-sm" data-flag-topic="${esc(d.id)}">${d.flagged ? "Dilaporkan" : "Laporkan"}</button>
-                                <a href="#musyawarah/${esc(d.id)}" class="btn btn-primary btn-sm">Buka Diskusi</a>
-                              </div>
-                            </div>
-                          </article>
-                        `;
-                      })
-                      .join("")}
-                  </div>`)
+                          </div>
+                        </div>
+                      </article>
+                    `;
+                  })
+                  .join("")}
+              </div>`
         }
       </div>
     `;
 
-    document.querySelectorAll("[data-mtab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ui.discussionTab = btn.getAttribute("data-mtab");
-        renderRoute();
-      });
-    });
-    document.querySelectorAll("[data-dist]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ui.discussionDistrict = btn.getAttribute("data-dist");
-        renderRoute();
-      });
-    });
+    const distSel = document.getElementById("forum-dist-select");
+    if (distSel) distSel.addEventListener("change", (e) => { ui.discussionDistrict = e.target.value; renderRoute(); });
+    const sortSel = document.getElementById("forum-sort-select");
+    if (sortSel) sortSel.addEventListener("change", (e) => { ui.discussionSort = e.target.value; renderRoute(); });
 
     document.querySelectorAll("[data-support-topic]").forEach((btn) => {
       btn.addEventListener("click", () => {

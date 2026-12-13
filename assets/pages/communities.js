@@ -2,21 +2,59 @@
   function renderCommunitiesView(main) {
     const u = getUser();
     const isStaffOnly = u.role === "petugas" || u.role === "admin";
-    const list = state.communities || DATA.COMMUNITIES;
-    const events = state.events || DATA.COMMUNITY_EVENTS;
+    const allList = state.communities || DATA.COMMUNITIES;
+    const allEvents = state.events || DATA.COMMUNITY_EVENTS;
+    const selDistrict = ui.communityDistrict || "all";
+    const selKelurahan = ui.communityKelurahan || "all";
+    const selScope = ui.communityScope || "all";
+    const kelurahanOpts = selDistrict !== "all" && DATA.KELURAHAN_BY_DISTRICT ? (DATA.KELURAHAN_BY_DISTRICT[selDistrict] || []) : [];
+    const list = allList.filter((c) => selDistrict === "all" || c.district === selDistrict);
+    const events = allEvents.filter((ev) => {
+      if (selDistrict !== "all" && ev.district !== selDistrict) return false;
+      if (selKelurahan !== "all" && !`${ev.location} ${ev.title}`.toLowerCase().includes(selKelurahan.replace(/^Kel\.\s*/i, "").toLowerCase())) return false;
+      const evScope = ev.scope || "wilayah";
+      if (selScope !== "all" && evScope !== selScope) return false;
+      return true;
+    });
 
     main.innerHTML = `
       <div class="container">
         <div class="page-head">
           <div>
             <h1>Komunitas Lapangan &amp; Kerja Bakti</h1>
-            <p>Pengurus RT/RW dan relawan wilayah yang menjadi penghubung verifikasi lapangan serta penyelenggara kerja bakti.</p>
+            <p>Agenda kerja bakti RT/RW disaring per kecamatan agar warga hanya melihat kegiatan di wilayahnya (tidak menumpuk 1 kota).</p>
           </div>
-          ${u.role === "komunitas" ? `<button type="button" class="btn btn-primary" id="btn-create-event">Buat Jadwal Kerja Bakti</button>` : ""}
+          ${u.role === "komunitas" || u.role === "admin" ? `<button type="button" class="btn btn-primary" id="btn-create-event">${u.role === "admin" ? "Buat Agenda Skala Kota" : `Buat Kerja Bakti (${esc(u.wilayah || "Wilayah")})`}</button>` : ""}
+        </div>
+
+        <div class="panel panel-pad" style="padding:var(--s-3) var(--s-4); margin-bottom:var(--s-4); display:flex; flex-wrap:wrap; gap:var(--s-2); align-items:center;">
+          <label class="field-label" for="com-district-filter" style="margin:0;">Wilayah Kecamatan:</label>
+          <select class="select" id="com-district-filter" style="width:auto;" aria-label="Filter kecamatan komunitas dan kerja bakti">
+            <option value="all" ${selDistrict === "all" ? "selected" : ""}>Semua Kecamatan (${allEvents.length} agenda)</option>
+            ${DATA.DISTRICTS.map((d) => `<option value="${esc(d)}" ${selDistrict === d ? "selected" : ""}>${esc(d)}</option>`).join("")}
+          </select>
+          ${
+            kelurahanOpts.length > 0
+              ? `<select class="select" id="com-kelurahan-filter" style="width:auto;" aria-label="Filter kelurahan">
+                   <option value="all" ${selKelurahan === "all" ? "selected" : ""}>Semua Kelurahan (${kelurahanOpts.length})</option>
+                   ${kelurahanOpts.map((k) => `<option value="${esc(k)}" ${selKelurahan === k ? "selected" : ""}>${esc(k)}</option>`).join("")}
+                 </select>`
+              : ""
+          }
+          <select class="select" id="com-scope-filter" style="width:auto;" aria-label="Filter skala kegiatan">
+            <option value="all" ${selScope === "all" ? "selected" : ""}>Semua Skala</option>
+            <option value="kota" ${selScope === "kota" ? "selected" : ""}>Skala Kecamatan / Kota</option>
+            <option value="wilayah" ${selScope === "wilayah" ? "selected" : ""}>Swadaya RW / Kelurahan</option>
+          </select>
+          ${u.wilayah ? `<button type="button" class="btn btn-outline btn-sm" id="com-my-district">Hanya ${esc(u.wilayah)}</button>` : ""}
+          <span class="tag-subtle tabular" style="margin-left:auto;">${list.length} komunitas &middot; ${events.length} agenda</span>
         </div>
 
         <div class="section-head"><h2>Komunitas Wilayah Terdaftar (${list.length})</h2></div>
-        <div class="grid-cards grid-cards-3" style="margin-bottom:28px;">
+        ${
+          list.length === 0
+            ? `<div class="empty-state" style="margin-bottom:28px;"><h3>Belum ada komunitas terdaftar di filter ini</h3><p>Pilih "Semua Kecamatan" untuk melihat komunitas wilayah lain di Kota Semarang.</p></div>`
+            : `<div class="grid-cards grid-cards-3" style="margin-bottom:28px;">
           ${list
             .map((c) => {
               const joined = (state.joinedCommunityIds || []).includes(c.id);
@@ -45,13 +83,20 @@
               `;
             })
             .join("")}
-        </div>
+        </div>`
+        }
 
         <div class="section-head"><h2>Agenda Kerja Bakti (${events.length})</h2></div>
-        <div class="ledger">
+        ${
+          events.length === 0
+            ? `<div class="empty-state"><h3>Belum ada jadwal kerja bakti di filter ini</h3><p>Ubah pilihan kecamatan atau skala kegiatan untuk melihat jadwal lainnya.</p></div>`
+            : `<div class="ledger">
           ${events
             .map((ev) => {
               const joined = (state.joinedEventIds || []).includes(ev.id);
+              const scopeBadge = (ev.scope || "wilayah") === "kota"
+                ? `<span class="badge badge-tuntas">${esc(ev.scopeLabel || "Skala Kecamatan / Kota")}</span>`
+                : `<span class="tag-subtle">${esc(ev.scopeLabel || "Swadaya RW / Kelurahan")}</span>`;
               return `
                 <div class="ledger-row" style="align-items:center;">
                   <div class="date-stamp">
@@ -62,6 +107,7 @@
                   <div class="ledger-main">
                     <div class="ledger-top">
                       <span class="badge badge-diverifikasi">${esc(ev.district)}</span>
+                      ${scopeBadge}
                       ${ev.linkedReportId ? `<a href="#laporan/${esc(ev.linkedReportId)}" class="dossier-code">Terkait ${esc(ev.linkedReportId)}</a>` : ""}
                     </div>
                     <h3 class="ledger-title">${esc(ev.title)}</h3>
@@ -76,9 +122,19 @@
               `;
             })
             .join("")}
-        </div>
+        </div>`
+        }
       </div>
     `;
+
+    const distSel = document.getElementById("com-district-filter");
+    if (distSel) distSel.addEventListener("change", (e) => { ui.communityDistrict = e.target.value; ui.communityKelurahan = "all"; renderRoute(); });
+    const kelSel = document.getElementById("com-kelurahan-filter");
+    if (kelSel) kelSel.addEventListener("change", (e) => { ui.communityKelurahan = e.target.value; renderRoute(); });
+    const scopeSel = document.getElementById("com-scope-filter");
+    if (scopeSel) scopeSel.addEventListener("change", (e) => { ui.communityScope = e.target.value; renderRoute(); });
+    const myDistBtn = document.getElementById("com-my-district");
+    if (myDistBtn) myDistBtn.addEventListener("click", () => { ui.communityDistrict = u.wilayah; renderRoute(); });
 
     document.querySelectorAll("[data-join-com]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -164,6 +220,8 @@
                 time: root.querySelector("#ev-time").value.trim() || "07.30 WIB",
                 title,
                 district: u.wilayah || "Kec. Tembalang",
+                scope: u.role === "admin" ? "kota" : "wilayah",
+                scopeLabel: u.role === "admin" ? "Skala Kecamatan / Kota" : "Swadaya RW / Kelurahan",
                 location: loc,
                 organizer: u.name,
                 linkedReportId: null,

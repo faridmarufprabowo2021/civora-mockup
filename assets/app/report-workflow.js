@@ -6,16 +6,36 @@
   function actionVerifyReport(reportId) {
     const r = findReport(reportId);
     const u = getUser();
-    if (!r || (u.role !== "komunitas" && u.role !== "admin")) return;
+    const canPetugasVerify = u.role === "petugas" && r && r.assignedTo === u.agency;
+    if (!r || (u.role !== "komunitas" && u.role !== "admin" && !canPetugasVerify)) return;
+    if (u.role === "komunitas") {
+      if (u.wilayah && r.district !== u.wilayah) {
+        showToast(`Komunitas ${u.wilayah} hanya dapat memverifikasi laporan di wilayahnya sendiri.`, "warning");
+        return;
+      }
+      if (r.reporterId === u.id) {
+        showToast("Tidak dapat memverifikasi laporan yang dibuat oleh akun sendiri.", "warning");
+        return;
+      }
+    }
+    const allowedAgencies =
+      u.role === "komunitas"
+        ? (r.category === "lingkungan" ? [getCategory(r.category).defaultAgency, "Komunitas Lapangan"] : [getCategory(r.category).defaultAgency])
+        : u.role === "petugas"
+        ? [u.agency]
+        : DATA.AGENCIES;
+    const uniqueAgencies = Array.from(new Set(allowedAgencies));
     openModal(
       `Verifikasi Laporan ${r.id}`,
-      "Pastikan titik lokasi dan foto sesuai kondisi lapangan sebelum meneruskan ke antrean pihak berwenang.",
+      u.role === "komunitas"
+        ? `Verifikasi lapangan khusus wilayah ${u.wilayah || r.district}. Pengalihan lintas dinas tetap menjadi kewenangan Dinas/Admin.`
+        : "Pastikan titik lokasi dan foto sesuai kondisi lapangan sebelum meneruskan ke antrean pihak berwenang.",
       `
         <form id="verify-form" class="field" style="gap: 14px;" novalidate>
           <div class="field">
             <label class="field-label" for="verify-agency">Tugaskan ke Pihak Berwenang</label>
             <select class="select" id="verify-agency">
-              ${DATA.AGENCIES.map((ag) => `<option value="${esc(ag)}" ${r.assignedTo === ag ? "selected" : ""}>${esc(ag)}</option>`).join("")}
+              ${uniqueAgencies.map((ag) => `<option value="${esc(ag)}" ${r.assignedTo === ag ? "selected" : ""}>${esc(ag)}</option>`).join("")}
             </select>
           </div>
           <div class="field">

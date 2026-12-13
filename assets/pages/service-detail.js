@@ -57,11 +57,19 @@
                           <input class="input" id="svc-name" required placeholder="Nama sesuai KTP" />
                           <span class="field-error" id="err-svc-name" hidden></span>
                         </div>
-                        <div class="field">
-                          <label class="field-label" for="svc-district">Kecamatan Domisili</label>
-                          <select class="select" id="svc-district">
-                            ${DATA.DISTRICTS.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("")}
-                          </select>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+                          <div class="field">
+                            <label class="field-label" for="svc-district">Kecamatan Domisili</label>
+                            <select class="select" id="svc-district">
+                              ${DATA.DISTRICTS.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("")}
+                            </select>
+                          </div>
+                          <div class="field">
+                            <label class="field-label" for="svc-kelurahan">Kelurahan</label>
+                            <select class="select" id="svc-kelurahan">
+                              ${((DATA.KELURAHAN_BY_DISTRICT && DATA.KELURAHAN_BY_DISTRICT[DATA.DISTRICTS[0]]) || []).map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join("")}
+                            </select>
+                          </div>
                         </div>
                         <div class="field">
                           <label class="field-label" for="svc-note">Rincian Keperluan Pengajuan</label>
@@ -87,6 +95,7 @@
               <div style="height:220px; border-bottom:1px solid var(--border);"><div id="service-map"></div></div>
               <div style="padding:var(--s-4); display:flex; flex-direction:column; gap:10px;">
                 <p style="font-size:var(--text-sm);">${esc(s.loketAddress)}</p>
+                ${s.officialUrl ? `<a href="${esc(s.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Buka Portal Resmi (${esc(s.officialLabel || "Website")}) &#8599;</a>` : ""}
                 <button type="button" class="btn btn-outline btn-block" id="btn-copy-loket">Salin Alamat Loket</button>
               </div>
             </section>
@@ -106,6 +115,14 @@
     });
 
     const form = document.getElementById("svc-apply-form");
+    const svcDist = document.getElementById("svc-district");
+    const svcKel = document.getElementById("svc-kelurahan");
+    if (svcDist && svcKel) {
+      svcDist.addEventListener("change", () => {
+        const opts = (DATA.KELURAHAN_BY_DISTRICT && DATA.KELURAHAN_BY_DISTRICT[svcDist.value]) || [];
+        svcKel.innerHTML = opts.map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+      });
+    }
     if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();

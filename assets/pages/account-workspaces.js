@@ -120,14 +120,16 @@
 
   function renderKomunitasWorkspace(host, u) {
     const activeTab = ["verifikasi", "tugas"].includes(ui.akunTab) ? ui.akunTab : "verifikasi";
-    const needVerify = state.reports.filter((r) => r.status === "diterima");
+    const needVerify = state.reports.filter(
+      (r) => r.status === "diterima" && (!u.wilayah || r.district === u.wilayah) && r.reporterId !== u.id
+    );
     const assignedToKomunitas = state.reports.filter(
-      (r) => r.assignedTo === "Komunitas Lapangan" && (r.status === "diverifikasi" || r.status === "ditindaklanjuti")
+      (r) => r.assignedTo === "Komunitas Lapangan" && (!u.wilayah || r.district === u.wilayah) && (r.status === "diverifikasi" || r.status === "ditindaklanjuti")
     );
 
     host.innerHTML = `
       <div class="banner banner-info" style="margin-bottom:16px;">
-        <span><strong>Pemisahan Kewenangan Komunitas:</strong> Boleh memverifikasi laporan awal dan menutup Tuntas laporan yang ditugaskan ke Komunitas Lapangan, tetapi <strong>dilarang menutup laporan yang diverifikasi oleh akun yang sama</strong>.</span>
+        <span><strong>Kewenangan Wilayah (${esc(u.wilayah || "Kota Semarang")}):</strong> Komunitas hanya memverifikasi laporan &amp; mengelola kerja bakti di wilayah binaannya (bukan lintas kecamatan, bukan laporan sendiri), dan dilarang menutup Tuntas laporan yang diverifikasi sendiri.</span>
       </div>
       <div class="tabs-wrap">
         <div class="tabs" role="tablist" aria-label="Tugas komunitas lapangan">
@@ -214,7 +216,7 @@
   function renderPetugasWorkspace(host, u) {
     const activeTab = ["laporan", "layanan"].includes(ui.akunTab) ? ui.akunTab : "laporan";
     const queue = state.reports.filter(
-      (r) => r.assignedTo === u.agency && (r.status === "diverifikasi" || r.status === "ditindaklanjuti")
+      (r) => r.assignedTo === u.agency && (r.status === "diterima" || r.status === "diverifikasi" || r.status === "ditindaklanjuti")
     );
     const agencyTickets = state.serviceTickets.filter((t) => t.agency === u.agency);
     if (!ui.petugasSelectedId || !queue.some((r) => r.id === ui.petugasSelectedId)) {
@@ -560,7 +562,7 @@
             </tbody>
           </table>
         </div>
-        <p class="field-hint" style="margin-top:8px;">*Komunitas Lapangan hanya dapat menutup Tuntas laporan yang ditugaskan kepadanya, serta dilarang menutup laporan yang diverifikasi oleh akun yang sama.</p>
+        <p class="field-hint" style="margin-top:8px;">*Komunitas dibatasi pada kecamatan binaannya (tidak lintas kecamatan, tidak memverifikasi laporan sendiri, dan tidak menutup Tuntas laporan yang diverifikasi sendiri). **Petugas Dinas dapat memverifikasi teknis laporan Diterima yang masuk ke dinasnya agar laporan tidak macet di wilayah tanpa akun Komunitas aktif.</p>
       `;
     } else {
       body.innerHTML = `<div class="panel panel-pad"><ol class="timeline">${state.auditLog

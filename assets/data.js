@@ -21,6 +21,76 @@ window.CIVORA_DATA = {
     "Kec. Candisari"
   ],
 
+  KELURAHAN_BY_DISTRICT: {
+    "Kec. Tembalang": [
+      "Kel. Bulusan",
+      "Kel. Jangli",
+      "Kel. Kedungmundu",
+      "Kel. Kramas",
+      "Kel. Mangunharjo",
+      "Kel. Meteseh",
+      "Kel. Rowosari",
+      "Kel. Sambiroto",
+      "Kel. Sendangguwo",
+      "Kel. Sendangmulyo",
+      "Kel. Tandang",
+      "Kel. Tembalang"
+    ],
+    "Kec. Semarang Tengah": [
+      "Kel. Bangunharjo",
+      "Kel. Brumbungan",
+      "Kel. Gabahan",
+      "Kel. Jagalan",
+      "Kel. Karangkidul",
+      "Kel. Kauman",
+      "Kel. Kembangsari",
+      "Kel. Kranggan",
+      "Kel. Miroto",
+      "Kel. Pandansari",
+      "Kel. Pekunden",
+      "Kel. Pendrikan Kidul",
+      "Kel. Pendrikan Lor",
+      "Kel. Purwodinatan",
+      "Kel. Sekayu"
+    ],
+    "Kec. Pedurungan": [
+      "Kel. Gemah",
+      "Kel. Kalicari",
+      "Kel. Muktiharjo Kidul",
+      "Kel. Palebon",
+      "Kel. Pedurungan Kidul",
+      "Kel. Pedurungan Lor",
+      "Kel. Pedurungan Tengah",
+      "Kel. Penggaron Kidul",
+      "Kel. Plamongan Sari",
+      "Kel. Tlogomulyo",
+      "Kel. Tlogosari Kulon",
+      "Kel. Tlogosari Wetan"
+    ],
+    "Kec. Banyumanik": [
+      "Kel. Banyumanik",
+      "Kel. Gedawang",
+      "Kel. Jabungan",
+      "Kel. Ngesrep",
+      "Kel. Padangsari",
+      "Kel. Pedalangan",
+      "Kel. Pudakpayung",
+      "Kel. Srondol Kulon",
+      "Kel. Srondol Wetan",
+      "Kel. Sumurboto",
+      "Kel. Tinjomoyo"
+    ],
+    "Kec. Candisari": [
+      "Kel. Candi",
+      "Kel. Jatingaleh",
+      "Kel. Jomblang",
+      "Kel. Kaliwiru",
+      "Kel. Karanganyar Gunung",
+      "Kel. Tegalsari",
+      "Kel. Wonotingal"
+    ]
+  },
+
   CATEGORIES: [
     { id: "jalan", label: "Jalan & Trotoar", defaultAgency: "[NAMA DINAS A]", color: "#C85A17", pinClass: "civ-pin-jalan" },
     { id: "drainase", label: "Drainase & Saluran", defaultAgency: "[NAMA DINAS B]", color: "#18558E", pinClass: "civ-pin-drainase" },
@@ -502,88 +572,117 @@ window.CIVORA_DATA = {
 
   SERVICES: [
     {
-      slug: "pengantar-domisili",
-      title: "[LAYANAN HARIAN A] Pengajuan Surat Keterangan & Pengantar",
+      slug: "sidnok-kependudukan",
+      title: "Administrasi Kependudukan Online (Si D'nOK)",
       illustration: "assets/img/svc-admin.jpg",
       type: "formulir_digital",
       typeLabel: "Formulir Digital",
-      category: "Administrasi Warga",
-      agency: "[NAMA DINAS A]",
-      sla: "[SLA: ditetapkan dinas]",
-      fee: "Gratis (mengikuti ketentuan resmi)",
-      hours: "Senin - Jumat, [JAM LAYANAN]",
-      loketAddress: "Kantor Pelayanan Terpadu Kec. Tembalang, Kota Semarang",
-      lat: -7.0545,
-      lng: 110.4425,
-      summary: "Ajukan permohonan surat keterangan harian secara daring dan pantau status pemrosesan dari akun Anda.",
+      category: "Kependudukan",
+      agency: "Disdukcapil Kota Semarang",
+      sla: "1–3 hari kerja (estimasi layanan)",
+      fee: "Gratis (tidak dipungut biaya)",
+      hours: "Senin – Jumat, 08.00 – 15.00 WIB",
+      loketAddress: "Disdukcapil Kota Semarang, Jl. Kanguru Raya No. 3, Kec. Gayamsari",
+      lat: -6.9932,
+      lng: 110.4496,
+      officialUrl: "https://sidnok.semarangkota.go.id/",
+      officialLabel: "sidnok.semarangkota.go.id",
+      summary: "Pengajuan pembaruan Kartu Keluarga (KK), akta kelahiran/kematian, dan surat pindah domisili secara daring melalui kanal Si D'nOK Disdukcapil Kota Semarang.",
       requirements: [
-        "Nomor Induk Kependudukan (hanya dipakai untuk verifikasi internal, tidak ditampilkan publik)",
-        "Alamat domisili sesuai wilayah Kota Semarang",
-        "Keterangan keperluan pengajuan"
+        "NIK dan nomor KK aktif Kota Semarang (hanya untuk verifikasi internal, tidak tampil publik)",
+        "Foto/pindaian dokumen pendukung sesuai jenis permohonan",
+        "Nomor HP aktif untuk notifikasi status berkas"
       ]
     },
     {
-      slug: "angkut-sampah-wilayah",
-      title: "[LAYANAN HARIAN B] Permintaan Jadwal Angkut Sampah Lingkungan",
+      slug: "angkut-sampah-dlh",
+      title: "Permintaan Angkut Sampah Terpilah & Perapian Pohon",
       illustration: "assets/img/svc-waste.jpg",
       type: "formulir_digital",
       typeLabel: "Formulir Digital",
       category: "Kebersihan & Lingkungan",
-      agency: "[NAMA DINAS B]",
-      sla: "[SLA: ditetapkan dinas]",
-      fee: "Sesuai ketentuan wilayah",
-      hours: "Senin - Sabtu, [JAM LAYANAN]",
-      loketAddress: "Unit Layanan Kebersihan Wilayah Timur, Pedurungan",
-      lat: -6.9968,
-      lng: 110.4648,
-      summary: "Pendaftaran jadwal pengangkutan sampah terpilah tingkat RT/RW atau rumah tangga.",
+      agency: "DLH Kota Semarang",
+      sla: "1–2 hari kerja (sesuai jadwal armada)",
+      fee: "Sesuai ketentuan retribusi wilayah",
+      hours: "Senin – Sabtu, 07.30 – 15.30 WIB",
+      loketAddress: "Dinas Lingkungan Hidup Kota Semarang, Jl. Tapak, Tugurejo",
+      lat: -6.9815,
+      lng: 110.3519,
+      officialUrl: "https://dlh.semarangkota.go.id/",
+      officialLabel: "dlh.semarangkota.go.id",
+      summary: "Permohonan penjadwalan angkut sampah terpilah tingkat RT/RW, pengangkutan sampah residu besar, atau pemangkasan dahan pohon rawan tumbang.",
       requirements: [
-        "Titik lokasi pengambilan yang dapat diakses kendaraan angkut",
-        "Perkiraan jenis dan volume sampah terpilah",
-        "Kontak penanggung jawab lokasi (tidak tampil publik)"
+        "Titik lokasi pengambilan yang dapat diakses armada pengangkut DLH",
+        "Perkiraan jenis & volume sampah atau kondisi pohon",
+        "Kontak penanggung jawab lokasi/RT setempat (tidak tampil publik)"
       ]
     },
     {
-      slug: "loket-kependudukan",
-      title: "[LAYANAN HARIAN C] Informasi & Lokasi Loket Layanan Kependudukan",
+      slug: "usulan-kerja-bakti",
+      title: "Usulan & Koordinasi Kerja Bakti Wilayah (Per Kecamatan/RW)",
+      illustration: "assets/img/prop-community.jpg",
+      type: "formulir_digital",
+      typeLabel: "Formulir Digital",
+      category: "Gotong Royong Wilayah",
+      agency: "Kecamatan & Kelurahan Kota Semarang",
+      sla: "Konfirmasi pengurus wilayah 1–2 hari",
+      fee: "Gratis (swadaya & dukungan fasilitas wilayah)",
+      hours: "Senin – Jumat, 08.00 – 15.00 WIB",
+      loketAddress: "Kantor Kecamatan & Kelurahan Domisili, Kota Semarang",
+      lat: -7.0545,
+      lng: 110.4425,
+      officialUrl: "https://semarangkota.go.id/",
+      officialLabel: "semarangkota.go.id",
+      summary: "Ajukan usulan kerja bakti pembersihan saluran, taman, atau fasilitas RW agar dijadwalkan khusus di kecamatan Anda (tidak bercampur dengan RT lain se-kota).",
+      requirements: [
+        "Kecamatan, kelurahan, dan RT/RW lokasi kegiatan",
+        "Jenis kegiatan (saluran air, kebersihan taman, fasilitas RW) & perkiraan kebutuhan armada DLH",
+        "Kontak koordinator warga setempat untuk verifikasi pengurus wilayah"
+      ]
+    },
+    {
+      slug: "mpp-semarang",
+      title: "Mal Pelayanan Publik (MPP) & Perizinan Terpadu",
       illustration: "assets/img/svc-hero.jpg",
       type: "katalog_loket",
       typeLabel: "Katalog & Loket",
-      category: "Kependudukan",
-      agency: "[NAMA DINAS C]",
-      sla: "[SLA: ditetapkan dinas]",
-      fee: "Gratis",
-      hours: "Senin - Jumat, [JAM LAYANAN]",
-      loketAddress: "Loket Pelayanan Kependudukan, Semarang Tengah",
-      lat: -6.9829,
-      lng: 110.4139,
-      externalUrl: "#layanan/loket-kependudukan",
-      summary: "Panduan syarat dokumen, jam buka, dan titik lokasi loket resmi untuk layanan tatap muka.",
+      category: "Perizinan & Layanan Terpadu",
+      agency: "DPMPTSP Kota Semarang",
+      sla: "Mengikuti standar layanan tiap gerai",
+      fee: "Gratis / sesuai retribusi resmi",
+      hours: "Senin – Jumat, 08.00 – 15.00 WIB",
+      loketAddress: "Mal Pelayanan Publik (MPP) Kota Semarang, Terminal Mangkang Lt. 2",
+      lat: -6.9735,
+      lng: 110.3102,
+      officialUrl: "https://mpp.semarangkota.go.id/",
+      officialLabel: "mpp.semarangkota.go.id",
+      summary: "Direktori loket layanan terpadu satu pintu Pemkot Semarang untuk perizinan berusaha, layanan kependudukan, pajak daerah, dan layanan instansi vertikal.",
       requirements: [
-        "Membawa dokumen identitas asli sesuai kebutuhan layanan",
-        "Formulir layanan diisi di loket atau portal resmi [NAMA DINAS C]",
-        "Datang sesuai jam operasional loket"
+        "Membawa KTP-el asli dan dokumen pendukung sesuai jenis gerai",
+        "Disarankan mengambil antrean sebelum pukul 14.00 WIB",
+        "Cek kelengkapan berkas terlebih dahulu agar tidak bolak-balik"
       ]
     },
     {
-      slug: "layanan-kesehatan-dasar",
-      title: "[LAYANAN HARIAN D] Direktori Layanan Kesehatan Dasar & Sanitasi",
+      slug: "puskesmas-dinkes",
+      title: "Layanan Kesehatan Dasar & Jaringan Puskesmas",
       illustration: "assets/img/svc-health.jpg",
       type: "katalog_loket",
       typeLabel: "Katalog & Loket",
       category: "Kesehatan & Sanitasi",
-      agency: "[NAMA DINAS B]",
-      sla: "[SLA: ditetapkan dinas]",
-      fee: "Sesuai ketentuan fasilitas kesehatan",
-      hours: "Senin - Sabtu, [JAM LAYANAN]",
-      loketAddress: "Unit Layanan Kesehatan Masyarakat Kec. Tembalang",
+      agency: "Dinkes Kota Semarang",
+      sla: "Pelayanan hari yang sama sesuai antrean",
+      fee: "Gratis (BPJS/UHC Semarang) atau tarif retribusi daerah",
+      hours: "Senin – Sabtu, 07.30 – 13.00 WIB",
+      loketAddress: "Jaringan 38 Puskesmas Kota Semarang (Contoh: Puskesmas Tembalang)",
       lat: -7.0581,
       lng: 110.4384,
-      externalUrl: "#layanan/layanan-kesehatan-dasar",
-      summary: "Informasi jadwal pemeriksaan dasar, konsultasi sanitasi lingkungan, dan petunjuk menuju lokasi layanan.",
+      officialUrl: "https://dinkes.semarangkota.go.id/",
+      officialLabel: "dinkes.semarangkota.go.id",
+      summary: "Panduan pendaftaran pemeriksaan kesehatan dasar, imunisasi, konsultasi gizi, dan layanan sanitasi lingkungan di Puskesmas Kota Semarang.",
       requirements: [
-        "Kartu identitas atau kartu kepesertaan layanan kesehatan",
-        "Mendaftar pada loket pendaftaran sesuai jadwal hari layanan"
+        "KTP-el Kota Semarang atau kartu kepesertaan JKN/BPJS Kesehatan",
+        "Mendaftar pada loket pendaftaran Puskesmas sesuai jadwal poli"
       ]
     }
   ],
@@ -656,13 +755,13 @@ window.CIVORA_DATA = {
   INITIAL_SERVICE_TICKETS: [
     {
       id: "LYN-2026-01",
-      serviceSlug: "pengantar-domisili",
-      serviceTitle: "[LAYANAN HARIAN A] Pengajuan Surat Keterangan & Pengantar",
-      agency: "[NAMA DINAS A]",
+      serviceSlug: "sidnok-kependudukan",
+      serviceTitle: "Administrasi Kependudukan Online (Si D'nOK)",
+      agency: "Disdukcapil Kota Semarang",
       applicantId: "warga-1",
       status: "Diproses",
       createdAt: "2026-12-08 10:30",
-      note: "Berkas pengajuan diterima. Estimasi mengikuti [SLA: ditetapkan dinas]."
+      note: "Berkas pembaruan Kartu Keluarga diterima dan sedang diverifikasi operator Disdukcapil."
     }
   ],
 
@@ -680,6 +779,8 @@ window.CIVORA_DATA = {
       time: "07.00 WIB",
       title: "Kerja Bakti Pembersihan Saluran Jl. Mulawarman",
       district: "Kec. Tembalang",
+      scope: "wilayah",
+      scopeLabel: "Skala RW / Kelurahan",
       location: "Simpang Jl. Mulawarman Selatan, RW 04",
       organizer: "Komunitas Lapangan (RW 04 Tembalang)",
       linkedReportId: "CVR-004",
@@ -694,12 +795,30 @@ window.CIVORA_DATA = {
       time: "08.00 WIB",
       title: "Penataan Ruang Terbuka & Kebersihan Balai RW 09",
       district: "Kec. Pedurungan",
+      scope: "wilayah",
+      scopeLabel: "Skala RW / Kelurahan",
       location: "Balai RW 09, Tlogosari Kulon",
       organizer: "Komunitas Lapangan Pedurungan",
       linkedReportId: "CVR-005",
       participants: 12,
       quota: 25,
       photo: "assets/img/prop-community.jpg"
+    },
+    {
+      id: "EVT-03",
+      month: "Des",
+      day: "21",
+      time: "06.30 WIB",
+      title: "Gerakan Bersih Koridor Drainase & Pedestrian Pusat Kota",
+      district: "Kec. Semarang Tengah",
+      scope: "kota",
+      scopeLabel: "Skala Kecamatan / Kota",
+      location: "Kawasan Simpang Lima – Jl. Pandanaran",
+      organizer: "Koordinasi Lintas Kecamatan & Relawan Kota",
+      linkedReportId: "CVR-002",
+      participants: 44,
+      quota: 80,
+      photo: "assets/img/prop-mobility.jpg"
     }
   ],
 
@@ -744,11 +863,13 @@ window.CIVORA_DATA = {
 
   RBAC_MATRIX: [
     { capability: "Lihat peta, bukti tuntas, layanan, transparansi", guest: "Ya", warga: "Ya", komunitas: "Ya", petugas: "Ya", admin: "Ya" },
-    { capability: "Buat laporan baru, ajukan layanan, ikut kerja bakti", guest: "OTP", warga: "Ya", komunitas: "Ya", petugas: "Tidak", admin: "Tidak" },
+    { capability: "Buat laporan baru, ajukan layanan, ikut kerja bakti", guest: "Login", warga: "Ya", komunitas: "Ya", petugas: "Tidak", admin: "Tidak" },
     { capability: "Sanggah Tuntas & ajukan banding 1x (Ditolak)", guest: "Tidak", warga: "Ya", komunitas: "Tidak", petugas: "Tidak", admin: "Tidak" },
-    { capability: "Verifikasi lapangan & gabungkan duplikat", guest: "Tidak", warga: "Tidak", komunitas: "Ya", petugas: "Tidak", admin: "Ya" },
+    { capability: "Verifikasi awal laporan masuk (bukan laporan sendiri)", guest: "Tidak", warga: "Tidak", komunitas: "Wilayah*", petugas: "Dinas**", admin: "Ya" },
+    { capability: "Gabungkan laporan duplikat", guest: "Tidak", warga: "Tidak", komunitas: "Wilayah*", petugas: "Dinas**", admin: "Ya" },
+    { capability: "Terbitkan jadwal kerja bakti (terfilter kecamatan/RW)", guest: "Tidak", warga: "Tidak", komunitas: "Wilayah*", petugas: "Tidak", admin: "Skala Kota" },
     { capability: "Tindaklanjuti & alihkan dinas (maks. 2x)", guest: "Tidak", warga: "Tidak", komunitas: "Tidak", petugas: "Ya", admin: "Ya" },
-    { capability: "Tutup Tuntas (wajib foto bukti)", guest: "Tidak", warga: "Tidak", komunitas: "Terbatas*", petugas: "Ya", admin: "Tidak" },
+    { capability: "Tutup Tuntas (wajib foto bukti)", guest: "Tidak", warga: "Tidak", komunitas: "Swadaya*", petugas: "Ya", admin: "Tidak" },
     { capability: "Pisahkan (Unmerge), tinjau banding, eskalasi & moderasi", guest: "Tidak", warga: "Tidak", komunitas: "Tidak", petugas: "Tidak", admin: "Ya" }
   ],
 

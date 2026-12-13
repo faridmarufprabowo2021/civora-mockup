@@ -136,14 +136,14 @@
               <span class="cin-track-sub">Masukkan kode laporan (CVR) atau tiket layanan (LYN).</span>
             </div>
             <div class="cin-track-controls">
-              <input type="search" id="sd-track-input" class="input cin-track-input" placeholder="Kode: CVR-001 atau LYN-001" autocomplete="off" />
+              <input type="search" id="sd-track-input" class="input cin-track-input" placeholder="Kode: CVR-001 atau LYN-2026-01" autocomplete="off" />
               <button type="submit" class="btn btn-primary">Lacak Status</button>
             </div>
             <div class="cin-track-quick">
               <span>Cepat:</span>
               <button type="button" data-quick-track="CVR-001">CVR-001</button>
               <button type="button" data-quick-track="CVR-003">CVR-003</button>
-              <button type="button" data-quick-track="LYN-001">LYN-001</button>
+              <button type="button" data-quick-track="LYN-2026-01">LYN-2026-01</button>
             </div>
           </form>
         </div>
@@ -311,7 +311,7 @@
     const runTrack = (rawCode) => {
       const code = (rawCode || "").trim().toUpperCase();
       if (!code) {
-        showToast("Masukkan kode laporan (mis. CVR-001) atau layanan (mis. LYN-001).", "info");
+        showToast("Masukkan kode laporan (mis. CVR-001) atau layanan (mis. LYN-2026-01).", "info");
         if (trackInput) trackInput.focus();
         return;
       }
@@ -327,7 +327,7 @@
         showToast(`Tiket layanan ${svc.id} ditemukan (${svc.status}).`, "success");
         return;
       }
-      showToast(`Kode "${code}" tidak ditemukan. Coba CVR-001 atau LYN-001.`, "warning");
+      showToast(`Kode "${code}" tidak ditemukan. Coba CVR-001 atau LYN-2026-01.`, "warning");
     };
 
     if (trackForm) {

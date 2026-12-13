@@ -34,9 +34,13 @@
 
         ${
           r.escalatedToAdmin
-            ? `<div class="banner banner-danger" style="margin-bottom:16px;">
-                 <div><strong>Eskalasi Admin Aktif:</strong> Laporan melewati <code>[BATAS WAKTU]</code> atau batas pengalihan 2x dan ditandai di antrean Admin.</div>
-               </div>`
+            ? u.role === "admin" || u.role === "petugas"
+              ? `<div class="banner banner-danger" style="margin-bottom:16px;">
+                   <div><strong>Eskalasi Admin Aktif:</strong> Laporan melewati <code>[BATAS WAKTU]</code> atau batas pengalihan 2x dan ditandai di antrean Admin.</div>
+                 </div>`
+              : `<div class="banner banner-warning" style="margin-bottom:16px;">
+                   <div><strong>Penanganan Diprioritaskan:</strong> Laporan ini sedang ditinjau ulang karena melewati target waktu layanan.</div>
+                 </div>`
             : ""
         }
 
@@ -86,7 +90,7 @@
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; border-top:1px solid var(--border-hairline); padding-top:12px; font-size:var(--text-xs);">
                 <div><span class="tag-subtle">Pihak Berwenang</span><br/><strong>${esc(r.assignedTo)}</strong></div>
                 <div><span class="tag-subtle">Identitas Pelapor</span><br/><strong>${esc(r.reporterPublicLabel)}</strong></div>
-                <div><span class="tag-subtle">Riwayat Pengalihan</span><br/><strong class="tabular">${r.transferCount || 0} dari maks. 2 kali</strong></div>
+                ${u.role === "petugas" || u.role === "admin" || u.role === "komunitas" ? `<div><span class="tag-subtle">Riwayat Pengalihan</span><br/><strong class="tabular">${r.transferCount || 0} dari maks. 2 kali</strong></div>` : ""}
               </div>
             </article>
 
@@ -230,9 +234,13 @@
   function renderContextualRoleActions(r, u, closeCheck) {
     if (u.role === "guest" || u.role === "warga") return "";
     const btns = [];
-    if ((u.role === "komunitas" || u.role === "admin") && r.status === "diterima") {
+    const isKomunitasEligible = u.role === "komunitas" && (!u.wilayah || r.district === u.wilayah) && r.reporterId !== u.id;
+    const isPetugasEligibleVerify = u.role === "petugas" && r.assignedTo === u.agency;
+    if ((isKomunitasEligible || isPetugasEligibleVerify || u.role === "admin") && r.status === "diterima") {
       btns.push(`<button type="button" class="btn btn-primary btn-block" data-act="verify">Verifikasi Lapangan</button>`);
-      btns.push(`<button type="button" class="btn btn-outline btn-block" data-act="merge">Gabungkan Duplikat</button>`);
+      if (isKomunitasEligible || u.role === "admin") {
+        btns.push(`<button type="button" class="btn btn-outline btn-block" data-act="merge">Gabungkan Duplikat</button>`);
+      }
     }
     if (u.role === "admin" && r.status === "diverifikasi") {
       btns.push(`<button type="button" class="btn btn-outline btn-block" data-act="unverify">Batalkan Verifikasi</button>`);
