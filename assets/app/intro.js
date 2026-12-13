@@ -40,7 +40,7 @@
 
     introTimers.push(setTimeout(() => {
       clone.classList.add("is-open");
-    }, 1150));
-    introTimers.push(setTimeout(finishIntro, 1850));
+    }, 3400));
+    introTimers.push(setTimeout(finishIntro, 4750));
   }
 

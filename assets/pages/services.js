@@ -102,7 +102,7 @@
                         ${loketList
                           .map(
                             (s) => `
-                            <div class="ledger-row" style="align-items:center;">
+                            <div class="ledger-row svc-loket-row">
                               <div class="thumb-md"><img src="${esc(s.illustration || "assets/img/svc-health.jpg")}" alt="" width="72" height="72" loading="lazy" /></div>
                               <div class="ledger-main">
                                 <div class="ledger-top">
@@ -112,7 +112,7 @@
                                 <h3 class="ledger-title">${esc(s.title)}</h3>
                                 <div class="ledger-sub">${esc(s.summary)} Lokasi: <strong>${esc(s.loketAddress)}</strong></div>
                               </div>
-                              <div style="display:flex; gap:6px; flex-wrap:wrap; flex-shrink:0;">
+                              <div class="svc-loket-actions">
                                 ${s.officialUrl ? `<a href="${esc(s.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Web Resmi &#8599;</a>` : ""}
                                 <a href="#layanan/${esc(s.slug)}" class="btn btn-outline btn-sm">Syarat &amp; Peta</a>
                               </div>
