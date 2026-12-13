@@ -6,8 +6,8 @@
 
 
   const DATA = window.CIVORA_DATA;
-  const STATE_KEY = "civora_mockup_state_v8";
-  const DRAFT_KEY = "civora_report_draft_v8";
+  const STATE_KEY = "civora_mockup_state_v9";
+  const DRAFT_KEY = "civora_report_draft_v9";
   const SEMARANG_CENTER = [-7.0051, 110.4381];
 
   const RBAC_MATRIX = {

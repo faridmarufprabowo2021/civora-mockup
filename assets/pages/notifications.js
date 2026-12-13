@@ -6,7 +6,7 @@
         <div class="page-head">
           <div>
             <h1>Pusat Notifikasi</h1>
-            <p>Riwayat pembaruan status laporan, sanggahan warga, layanan harian, dan agenda kerja bakti.</p>
+            <p>Riwayat pembaruan status laporan, sanggahan warga, dan layanan harian.</p>
           </div>
           <a href="#dashboard" class="btn btn-outline btn-sm">Kembali ke Ringkasan</a>
         </div>

@@ -1,8 +1,7 @@
 "use strict";
   function renderWargaWorkspace(host, u) {
-    const activeTab = ["laporan", "layanan", "kegiatan", "draf"].includes(ui.akunTab) ? ui.akunTab : "laporan";
+    const activeTab = ["laporan", "layanan", "draf"].includes(ui.akunTab) ? ui.akunTab : "laporan";
     const myReports = state.reports.filter((r) => r.reporterId === "warga-1" || state.followedIds.includes(r.id));
-    const myEvents = (state.events || []).filter((ev) => (state.joinedEventIds || []).includes(ev.id));
     const draft = loadDraft();
 
     host.innerHTML = `
@@ -10,7 +9,6 @@
         <div class="tabs" role="tablist" aria-label="Aktivitas warga">
           <button type="button" role="tab" class="tab-btn" aria-selected="${activeTab === "laporan"}" data-tab="laporan">Laporan (${myReports.length})</button>
           <button type="button" role="tab" class="tab-btn" aria-selected="${activeTab === "layanan"}" data-tab="layanan">Layanan (${state.serviceTickets.length})</button>
-          <button type="button" role="tab" class="tab-btn" aria-selected="${activeTab === "kegiatan"}" data-tab="kegiatan">Kerja Bakti (${myEvents.length})</button>
           <button type="button" role="tab" class="tab-btn" aria-selected="${activeTab === "draf"}" data-tab="draf">Draf (${draft ? 1 : 0})</button>
         </div>
       </div>
@@ -129,7 +127,7 @@
 
     host.innerHTML = `
       <div class="banner banner-info" style="margin-bottom:16px;">
-        <span><strong>Kewenangan Wilayah (${esc(u.wilayah || "Kota Semarang")}):</strong> Komunitas hanya memverifikasi laporan &amp; mengelola kerja bakti di wilayah binaannya (bukan lintas kecamatan, bukan laporan sendiri), dan dilarang menutup Tuntas laporan yang diverifikasi sendiri.</span>
+        <span><strong>Kewenangan Wilayah (${esc(u.wilayah || "Kota Semarang")}):</strong> Komunitas hanya memverifikasi laporan di wilayah binaannya (bukan lintas kecamatan, bukan laporan sendiri), dan dilarang menutup Tuntas laporan yang diverifikasi sendiri.</span>
       </div>
       <div class="tabs-wrap">
         <div class="tabs" role="tablist" aria-label="Tugas komunitas lapangan">

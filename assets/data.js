@@ -186,7 +186,7 @@ window.CIVORA_DATA = {
       wilayah: "Kec. Tembalang",
       agency: "Komunitas Lapangan",
       avatar: "S",
-      desc: "Verifikasi lapangan, kelola kerja bakti & tutup tugas komunitas."
+      desc: "Verifikasi lapangan & tindak lanjut tugas komunitas di wilayah binaan."
     },
     {
       id: "petugas-1",
@@ -618,29 +618,6 @@ window.CIVORA_DATA = {
       ]
     },
     {
-      slug: "usulan-kerja-bakti",
-      title: "Usulan & Koordinasi Kerja Bakti Wilayah (Per Kecamatan/RW)",
-      illustration: "assets/img/prop-community.jpg",
-      type: "formulir_digital",
-      typeLabel: "Formulir Digital",
-      category: "Gotong Royong Wilayah",
-      agency: "Kecamatan & Kelurahan Kota Semarang",
-      sla: "Konfirmasi pengurus wilayah 1–2 hari",
-      fee: "Gratis (swadaya & dukungan fasilitas wilayah)",
-      hours: "Senin – Jumat, 08.00 – 15.00 WIB",
-      loketAddress: "Kantor Kecamatan & Kelurahan Domisili, Kota Semarang",
-      lat: -7.0545,
-      lng: 110.4425,
-      officialUrl: "https://semarangkota.go.id/",
-      officialLabel: "semarangkota.go.id",
-      summary: "Ajukan usulan kerja bakti pembersihan saluran, taman, atau fasilitas RW agar dijadwalkan khusus di kecamatan Anda (tidak bercampur dengan RT lain se-kota).",
-      requirements: [
-        "Kecamatan, kelurahan, dan RT/RW lokasi kegiatan",
-        "Jenis kegiatan (saluran air, kebersihan taman, fasilitas RW) & perkiraan kebutuhan armada DLH",
-        "Kontak koordinator warga setempat untuk verifikasi pengurus wilayah"
-      ]
-    },
-    {
       slug: "mpp-semarang",
       title: "Mal Pelayanan Publik (MPP) & Perizinan Terpadu",
       illustration: "assets/img/svc-hero.jpg",
@@ -863,11 +840,10 @@ window.CIVORA_DATA = {
 
   RBAC_MATRIX: [
     { capability: "Lihat peta, bukti tuntas, layanan, transparansi", guest: "Ya", warga: "Ya", komunitas: "Ya", petugas: "Ya", admin: "Ya" },
-    { capability: "Buat laporan baru, ajukan layanan, ikut kerja bakti", guest: "Login", warga: "Ya", komunitas: "Ya", petugas: "Tidak", admin: "Tidak" },
+    { capability: "Buat laporan baru, ajukan layanan, ikut forum warga", guest: "Login", warga: "Ya", komunitas: "Ya", petugas: "Tidak", admin: "Tidak" },
     { capability: "Sanggah Tuntas & ajukan banding 1x (Ditolak)", guest: "Tidak", warga: "Ya", komunitas: "Tidak", petugas: "Tidak", admin: "Tidak" },
     { capability: "Verifikasi awal laporan masuk (bukan laporan sendiri)", guest: "Tidak", warga: "Tidak", komunitas: "Wilayah*", petugas: "Dinas**", admin: "Ya" },
     { capability: "Gabungkan laporan duplikat", guest: "Tidak", warga: "Tidak", komunitas: "Wilayah*", petugas: "Dinas**", admin: "Ya" },
-    { capability: "Terbitkan jadwal kerja bakti (terfilter kecamatan/RW)", guest: "Tidak", warga: "Tidak", komunitas: "Wilayah*", petugas: "Tidak", admin: "Skala Kota" },
     { capability: "Tindaklanjuti & alihkan dinas (maks. 2x)", guest: "Tidak", warga: "Tidak", komunitas: "Tidak", petugas: "Ya", admin: "Ya" },
     { capability: "Tutup Tuntas (wajib foto bukti)", guest: "Tidak", warga: "Tidak", komunitas: "Swadaya*", petugas: "Ya", admin: "Tidak" },
     { capability: "Pisahkan (Unmerge), tinjau banding, eskalasi & moderasi", guest: "Tidak", warga: "Tidak", komunitas: "Tidak", petugas: "Tidak", admin: "Ya" }

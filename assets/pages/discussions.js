@@ -22,7 +22,6 @@
             <p>Diskusi singkat per kecamatan untuk menyepakati usulan warga bersama komunitas dan dinas.</p>
           </div>
           <div style="display:flex; gap:var(--s-2); flex-wrap:wrap;">
-            <a href="#komunitas" class="btn btn-outline btn-sm">Jadwal Kerja Bakti</a>
             <button type="button" class="btn btn-primary" id="btn-new-topic">+ Buat Topik</button>
           </div>
         </div>

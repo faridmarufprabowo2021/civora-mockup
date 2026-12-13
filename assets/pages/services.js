@@ -15,12 +15,11 @@
           <div class="svc-intro-copy">
             <span class="tag-subtle" style="font-weight:700; color:var(--teal-700); text-transform:uppercase; letter-spacing:0.06em;">Layanan Publik Kota Semarang</span>
             <h1>Layanan Harian Warga</h1>
-            <p>Akses pengajuan daring nyata (Si D'nOK Disdukcapil, Angkut Sampah DLH, Usulan Kerja Bakti Wilayah) serta direktori loket MPP &amp; Puskesmas Kota Semarang.</p>
+            <p>Akses pengajuan daring nyata (Si D'nOK Disdukcapil &amp; Angkut Sampah DLH) serta direktori loket MPP &amp; Puskesmas Kota Semarang.</p>
             <div class="svc-intro-actions">
               <label for="svc-search" style="position:absolute; width:1px; height:1px; overflow:hidden;">Cari layanan</label>
-              <input type="search" class="input" id="svc-search" style="width:min(320px, 100%);" placeholder="Cari Si D'nOK, sampah, kerja bakti, MPP..." value="${esc(ui.serviceFilters.q)}" />
+              <input type="search" class="input" id="svc-search" style="width:min(320px, 100%);" placeholder="Cari Si D'nOK, sampah, MPP, Puskesmas..." value="${esc(ui.serviceFilters.q)}" />
               <a href="#akun" class="btn btn-outline btn-sm" id="svc-track-btn">Lacak Pengajuan (${state.serviceTickets.length})</a>
-              <a href="#komunitas" class="btn btn-teal btn-sm">Jadwal Kerja Bakti (${(state.events || []).length})</a>
             </div>
             <div class="svc-official-shortcuts" aria-label="Pintasan portal resmi Kota Semarang">
               <span class="tag-subtle" style="font-weight:700;">Pintasan Web Resmi:</span>

@@ -47,26 +47,26 @@
         can: [
           "Membuat laporan isu geospasial berpeta dengan perlindungan privasi & hapus EXIF otomatis",
           "Mengajukan layanan harian digital dan melacak status pengajuan",
-          "Ikut musyawarah warga, kerja bakti, menyanggah status Tuntas, dan banding 1x bila Ditolak",
+          "Ikut forum warga, menyanggah status Tuntas, dan banding 1x bila Ditolak",
         ],
         boundary: "Tidak dapat mengubah status disposisi petugas dinas atau menggabungkan laporan warga lain.",
         shortcuts: [
           { label: "+ Buat Laporan Baru", href: "#lapor" },
           { label: "Ajukan Layanan", href: "#layanan" },
           { label: "Musyawarah Warga", href: "#musyawarah" },
-          { label: "Agenda Kerja Bakti", href: "#komunitas" },
+          { label: "Komunitas Wilayah", href: "#komunitas" },
         ],
       },
       komunitas: {
         can: [
           "Memverifikasi kesesuaian laporan lapangan di wilayah Kota Semarang",
-          "Mengelola agenda kerja bakti dan aksi kolaborasi warga",
+          "Mengelola verifikasi lapangan dan aksi kolaborasi warga di wilayah binaan",
           "Menutup Tuntas khusus laporan yang ditugaskan kepada komunitas",
         ],
         boundary: "Aturan pemisahan tugas: tidak boleh memverifikasi dan menutup Tuntas pada laporan yang sama.",
         shortcuts: [
           { label: "Daftar Laporan", href: "#laporan" },
-          { label: "Kelola Kerja Bakti", href: "#komunitas" },
+          { label: "Komunitas Wilayah", href: "#komunitas" },
           { label: "Peta Wilayah", href: "#peta" },
           { label: "Musyawarah Warga", href: "#musyawarah" },
         ],
